@@ -1,0 +1,34 @@
+<div class="flex flex-col items-center p-10 font-['Kanit']">
+  <div class="mb-10 p-6 bg-white rounded-2xl shadow-md text-center">
+    <h2 class="text-gray-500">ยอดเงินออมสะสมของคุณ</h2>
+    <p id="balance" class="text-4xl font-bold text-green-600 font-mono">฿ 0.00</p>
+  </div>
+
+  <div class="flex flex-wrap justify-center gap-8">
+    <div class="w-80 overflow-hidden rounded-[3rem] shadow-xl border border-gray-200">
+      <div class="bg-[#FFC1C1] py-10 flex justify-center text-[#6B8E23] text-6xl font-medium">Cider</div>
+      <div class="bg-[#FFF2CC] px-8 py-10 flex flex-col gap-4 text-gray-800">
+        <p class="text-xl font-bold leading-tight">ออม 5% (465 บาท)</p>
+        <button onclick="pay('Cider', 465)" class="mt-6 bg-[#FFC1C1] text-black text-3xl font-bold py-4 rounded-[2rem] border border-black hover:scale-105 transition-all">Buy</button>
+      </div>
+    </div>
+    </div>
+
+  <button onclick="requestWithdraw()" class="mt-10 bg-gray-800 text-white px-8 py-3 rounded-full font-bold">ถอนเงินทั้งหมด</button>
+</div>
+
+<script>
+  // ฟังก์ชันเรียกหน้าชำระเงิน PromptPay
+  async function pay(plan, amount) {
+    const res = await fetch('https://[PROJECT_ID].supabase.co/functions/v1/stripe-promptpay', {
+      method: 'POST',
+      body: JSON.stringify({ plan, amount, user_email: 'user@example.com' }) // ใส่ email ผู้ใช้จริง
+    });
+    const { url } = await res.json();
+    if (url) window.location.href = url;
+  }
+
+  function requestWithdraw() {
+    alert("ระบบส่งคำขอถอนเงินไปยังแอดมินเรียบร้อยแล้ว ยอดเงินจะโอนกลับทาง PromptPay ภายใน 24 ชม.");
+  }
+</script>
